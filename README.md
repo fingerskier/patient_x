@@ -7,4 +7,6 @@ Examine medical and fitness data and provide guidance
 * use one or more AI tools to give varied feedback
   * use local oauth credentials
   * use API keys
- 
+* anonymoze data prior to getting inference
+* store AI analyses
+* adversarial and round-robin AI collaboration 
