@@ -1,0 +1,4 @@
+node_modules/
+.patient_x/
+*.log
+.DS_Store
