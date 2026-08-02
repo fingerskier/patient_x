@@ -1,0 +1,37 @@
+{
+  "name": "patient-x",
+  "version": "0.1.0",
+  "description": "Examine one person's medical and fitness data and provide AI-assisted guidance",
+  "type": "module",
+  "bin": {
+    "patient-x": "bin/patient-x.js"
+  },
+  "main": "src/cli.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/patient-x.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "health",
+    "fitness",
+    "medical",
+    "ai",
+    "analysis",
+    "anonymization"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fingerskier/patient_x.git"
+  },
+  "files": [
+    "bin/",
+    "src/"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0"
+  }
+}

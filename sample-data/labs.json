@@ -1,0 +1,8 @@
+[
+  { "date": "2024-01-10", "test": "HbA1c", "value": 5.6, "unit": "%", "reference": "4.0-5.6" },
+  { "date": "2024-01-10", "test": "LDL", "value": 128, "unit": "mg/dL", "reference": "<100" },
+  { "date": "2024-01-10", "test": "HDL", "value": 52, "unit": "mg/dL", "reference": ">40" },
+  { "date": "2024-04-15", "test": "HbA1c", "value": 5.4, "unit": "%", "reference": "4.0-5.6" },
+  { "date": "2024-04-15", "test": "LDL", "value": 112, "unit": "mg/dL", "reference": "<100" },
+  { "date": "2024-04-15", "test": "HDL", "value": 55, "unit": "mg/dL", "reference": ">40" }
+]
