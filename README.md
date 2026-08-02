@@ -1,5 +1,5 @@
 # patient_x
-Examine medical and fitness data and provide guidance
+Examine one person's medical and fitness data and provide guidance
 
 # Features
 * catalog and parse a variety of data and create metadata
