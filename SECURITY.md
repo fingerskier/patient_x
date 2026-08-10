@@ -2,9 +2,11 @@
 
 ## Reporting a vulnerability
 
-Please report vulnerabilities privately via
-[GitHub private vulnerability reporting](https://github.com/fingerskier/patient_x/security/advisories/new)
+Please report vulnerabilities privately via GitHub private vulnerability
+reporting — this repository's **Security** tab → **Report a vulnerability** —
 rather than opening a public issue. You should get a response within a week.
+(This works in any copy of this template, provided the owner has enabled
+private vulnerability reporting in the repository's security settings.)
 
 Redaction gaps (personal data that survives anonymization) may be filed as
 public [redaction gap issues](.github/ISSUE_TEMPLATE/redaction_gap.yml) —
