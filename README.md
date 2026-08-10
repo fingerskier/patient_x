@@ -1,5 +1,7 @@
 # patient_x
 
+[![CI](https://github.com/fingerskier/patient_x/actions/workflows/ci.yml/badge.svg)](https://github.com/fingerskier/patient_x/actions/workflows/ci.yml)
+
 Examine one person's medical and fitness data and provide guidance.
 
 `patient-x` is an npx-runnable CLI that catalogs your health/fitness data files, anonymizes personal identifiers locally, and then asks one or more AI providers for analysis and guidance — including adversarial and round-robin collaboration between AIs. All parsing and anonymization happens on your machine; only the anonymized context is sent to the provider(s) you choose.
@@ -80,6 +82,33 @@ Default models can be overridden with `PATIENT_X_ANTHROPIC_MODEL`, `PATIENT_X_OP
 * `./.patient_x/` holds the catalog, the redaction map (the only way to reverse tokens), and stored analyses. It is gitignored — **never commit or share it**.
 * This tool is not a medical device and its output is not medical advice; discuss findings with a clinician.
 
+## Using this repo as a template for your own research
+
+This repository is a GitHub template: click **Use this template → Create a new
+repository** to start your own private (recommended) copy for analyzing your
+own data. Then:
+
+1. **Rename the package** — in `package.json`, change `name`, `description`,
+   and `repository.url` to your repo. Update the CI badge URL at the top of
+   this README. (`npx <your-name>` only works once you publish to npm; until
+   then run `node bin/patient-x.js` or `npm install -g .` from your checkout.)
+2. **Keep your data out of git** — `data/`, `my-health-data/`,
+   `apple_health_export/`, `*.fit`, `.env*`, and the `.patient_x/` workspace
+   (catalog, redaction map, analyses) are already gitignored. Put your real
+   data in one of those directories or outside the repo entirely.
+3. **Register your identity** — `patient-x identity add "Your Name"` so your
+   name is redacted before anything is sent to a provider.
+4. **Turn on GitHub's guardrails** — in your repo settings, enable secret
+   scanning and push protection; consider keeping the repo private.
+5. **Adapt the analysis to your research** — the system prompt lives in
+   `src/analyze.js`, parsers for new file formats go in `src/parsers.js`, and
+   additional AI providers go in `src/providers/` (see
+   [CONTRIBUTING.md](CONTRIBUTING.md) for the shapes to follow).
+
+The bundled `sample-data/` is entirely invented ("Jane Sample") — replace or
+delete it once you have your own data. **Never commit real health data,
+`.patient_x/`, or API keys**, even to a private repo.
+
 ## Development
 
 ```sh
@@ -87,3 +116,9 @@ npm install
 npm test          # node:test unit tests for parsers and the anonymizer
 node bin/patient-x.js help
 ```
+
+CI runs the unit tests on Node 18/20/22 plus a no-network smoke test that
+catalogs `sample-data/` and fails if known sample PII survives anonymization.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for project layout and ground rules,
+and [SECURITY.md](SECURITY.md) for the privacy threat model and how to report
+redaction gaps.
