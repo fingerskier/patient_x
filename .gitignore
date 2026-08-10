@@ -1,4 +1,17 @@
 node_modules/
+
+# patient-x workspace: catalog, redaction map, stored analyses — never commit
 .patient_x/
+
+# personal health data — keep your real data out of the repo
+data/
+my-health-data/
+apple_health_export/
+*.fit
+
+# credentials
+.env
+.env.*
+
 *.log
 .DS_Store

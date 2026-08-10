@@ -1,0 +1,34 @@
+name: Redaction gap
+description: Personal information slipped through the anonymizer
+labels: [privacy, bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this — redaction gaps are the most important bugs in this project.
+
+        **Do not include the real value that leaked.** Construct a fake value with the same
+        *shape* (e.g. "a phone number written as `555.867.5309` with dots") and use that.
+  - type: textarea
+    id: shape
+    attributes:
+      label: What kind of value leaked, and in what format?
+      description: Describe the shape using invented data only.
+      placeholder: "A date of birth written as `born 4/2/80` (two-digit year) was not redacted."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction with fake data
+      description: A `patient-x anonymize --text "..."` invocation using invented values that shows the gap.
+      placeholder: |
+        node bin/patient-x.js anonymize --text "born 4/2/80"
+        # output still contains 4/2/80
+    validations:
+      required: true
+  - type: textarea
+    id: fix-idea
+    attributes:
+      label: Suggested pattern or fix (optional)
+      description: If you have a regex or approach in mind, sketch it here.
